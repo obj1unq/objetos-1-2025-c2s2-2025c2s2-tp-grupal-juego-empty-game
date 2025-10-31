@@ -4,7 +4,7 @@ object izquierda{
     method siguiente(posicion){
         if (posicion.x() > 0){
             return posicion.left(1)
-        } else {
+        }else {
             return posicion
         }
     }

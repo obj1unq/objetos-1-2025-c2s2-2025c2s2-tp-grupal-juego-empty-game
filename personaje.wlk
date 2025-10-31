@@ -6,17 +6,34 @@ object personaje{
     var position = game.center()
     const image = "personaje.png"
     var property vidas = 3
-    var property armaUtilizada = armaPrincipal
+    var property armaPrincipal = pistola
+    var property armaUtilizada =  pistola
+    var property armaSecundaria = pistola
     const juego = reyDeLaPradera
 
+    method text() {
+		return armaUtilizada.toString()
+	}
+	method textColor() {
+		return "FF0000FF"
+	}
+	
     method ganarVida(){
         if (vidas < 3){
             vidas += 1
         }
     }
 
-    method cambiarArma(arma){
-        armaUtilizada = arma
+    // Se podria validar si tiene arma secundaria
+    // El arma principal al ser una sola podria trabajarse directamente sin ser variable.
+    method cambiarArma(){ 
+       armaUtilizada = armaSecundaria
+       game.schedule(10000, {armaUtilizada = armaPrincipal})
+       armaSecundaria = null //Asertar tambien o dejarla en pistola
+    }
+
+    method recolectarArma(arma){
+        armaSecundaria = arma
     }
 
     method image(){
@@ -46,7 +63,7 @@ object personaje{
     }
 }
 
-object armaPrincipal{
+object pistola{
     var position = game.at(7,7)
     const image = "bala.png"
     const poseedor = personaje 
