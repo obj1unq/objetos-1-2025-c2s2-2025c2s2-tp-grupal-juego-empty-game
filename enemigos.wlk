@@ -185,8 +185,12 @@ object vampiroPasoIzquierdo{
   }
 }
 
-class Acorazado inherits Enemigo(vida = 20, estado = acorazadoPasoDerecho){
-    var property realizarTransformacion = true
+
+class Acorazado inherits Enemigo(vida = 20, estado = acorazadoPasoDerecho){}
+   
+  /* 
+    REVISAR
+   var property realizarTransformacion = true
 
     override method perseguir(personaje){
       
@@ -206,45 +210,7 @@ class Acorazado inherits Enemigo(vida = 20, estado = acorazadoPasoDerecho){
   method transformacion(){
     estado = acorazadoTransformacionCompleta
     
-  }
-}
-
-
-object acorazadoPasoDerecho{
-  const image = "enemigoAcorazado1.png"
-  const siguienteEstado = acorazadoPasoIzquierdo
-  
-  method image(){
-    return image
-  }
-
-  method siguienteEstado(){
-    return siguienteEstado
-  }
-
-  method estaTransformado(){
-    return false
-  }
-}
-
-object acorazadoPasoIzquierdo{
-  const image = "enemigoAcorazado2.png"
-  const siguienteEstado = acorazadoPasoDerecho
-  
-  method image(){
-    return image
-  }
-
-  method siguienteEstado(){
-    return siguienteEstado
-  }
-
-  method estaTransformado(){
-    return false
-  }
-}
-
-object acorazadoComienzaTransformacion {
+  object acorazadoComienzaTransformacion {
   const image = "transformacionComienza.png"
 
   method image(){
@@ -292,3 +258,40 @@ object acorazadoTransformacionCompleta{
     return true
   }
 }
+  }}
+*/
+
+object acorazadoPasoDerecho{
+  const image = "enemigoAcorazado1.png"
+  const siguienteEstado = acorazadoPasoIzquierdo
+  
+  method image(){
+    return image
+  }
+
+  method siguienteEstado(){
+    return siguienteEstado
+  }
+
+  method estaTransformado(){
+    return false
+  }
+}
+
+object acorazadoPasoIzquierdo{
+  const image = "enemigoAcorazado2.png"
+  const siguienteEstado = acorazadoPasoDerecho
+  
+  method image(){
+    return image
+  }
+
+  method siguienteEstado(){
+    return siguienteEstado
+  }
+
+  method estaTransformado(){
+    return false
+  }
+}
+
