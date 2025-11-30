@@ -121,16 +121,14 @@ class EnemigoDeMovimientoLento inherits Enemigo{
         }
     }
 
-    method ticksParaMoverseIniciales()
+    method ticksParaMoverseIniciales(){
+        return 1
+    }
 }
 
 class Zombie inherits EnemigoDeMovimientoLento(vida = 100, estado = zombiePasoDerecho, ticksParaMoverse = 1){
     override method recibirDaño(daño){ // El zombie muere de un solo golpe sin importar que.
         self.muerte()
-    }
-
-    override method ticksParaMoverseIniciales(){
-        return 1
     }
 }
 
@@ -155,9 +153,6 @@ object zombiePasoIzquierdo{
 }
 
 class Minotauro inherits EnemigoDeMovimientoLento(vida = 400, estado = minotauroPasoDerecho, ticksParaMoverse = 1){
-    override method ticksParaMoverseIniciales(){
-        return 1
-    }
 }
 
 object minotauroPasoDerecho{
@@ -203,10 +198,6 @@ class Acorazado inherits EnemigoDeMovimientoLento(vida = 700, estado = desproteg
 
     override method darPaso(){
         estado.darPaso()
-    }
-
-    override method ticksParaMoverseIniciales(){
-        return 1
     }
 }
 
